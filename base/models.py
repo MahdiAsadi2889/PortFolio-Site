@@ -164,3 +164,61 @@ class ProjectImage(models.Model):
 
     def __str__(self):
         return self.project.title
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=200, verbose_name='عنوان مقاله')
+    image = models.ImageField(upload_to="posts/", verbose_name='عکس مقاله')
+    author = models.CharField(max_length=200, verbose_name='نویسنده')
+    category = models.CharField(max_length=200, verbose_name='دسته بندی')
+    content = models.TextField(verbose_name='متن مقاله')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "مقاله"
+        verbose_name_plural = "مقاله ها"
+
+    def __str__(self):
+        return self.title
+
+
+class Certificate(models.Model):
+    title = models.CharField(max_length=200, verbose_name='عنوان گواهی نامه')
+    image = models.ImageField(upload_to='Certificates/', verbose_name='عکس گواهی')
+    institute = models.CharField(max_length=200, blank=True, null=True, verbose_name='محل صدور')
+    date = models.DateField(blank=True, null=True, verbose_name='تاریخ صدور')
+    url = models.URLField(blank=True, null=True, verbose_name='لینک گواهی نامه')
+
+    class Meta:
+        verbose_name = "گواهی نامه"
+        verbose_name_plural = "گواهی نامه ها"
+
+    def __str__(self):
+        return self.title
+
+class ContactInfo(models.Model):
+    address = models.CharField(max_length=100,verbose_name='آدرس')
+    email = models.EmailField(verbose_name='ایمیل')
+    phone = models.CharField(max_length=11,verbose_name='تلفن')
+
+    def __str__(self):
+        return self.email
+
+    class Meta:
+        verbose_name = 'اطلاعات تماس'
+        verbose_name_plural = 'اطلاعات تماس با من'
+
+class ContactMessage(models.Model):
+    name = models.CharField(max_length=150,verbose_name='نام ')
+    email = models.EmailField(verbose_name='ایمیل')
+    phone = models.CharField(max_length=11,verbose_name='تلفن')
+    subject = models.CharField(max_length=100,verbose_name='موضوع')
+    message = models.TextField(verbose_name='پیام')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f'{self.name} - {self.subject}'
+
+    class Meta:
+        verbose_name = 'پیام ها'
+        verbose_name_plural = 'اطلاعات پیام'

@@ -14,6 +14,13 @@
     <meta name="description" content="برنامه نویسیمون نشه TailwindCSS ">
     <meta name="author" content="برنامه نویسیمون نشه">
 
+    <style>
+        .modal-show #modal-box {
+            transform: scale(1);
+            opacity: 1;
+        }
+    </style>
+
     <!-- Site Title
     ================================================== -->
     <title>
@@ -27,91 +34,77 @@
 </head>
 
 <body class="relative custom_cursor">
-{% block content %}{% endblock %}
-
-<!-- Custom Cursor Start -->
-<div class="custom_cursor_one fixed top-0 left-0 w-8 h-8 border border-gray-400 rounded-full pointer-events-none">
-</div>
-<div
-        class="custom_cursor_two w-1 h-1 rounded-full border border-gray-400 bg-metborder-gray-400 fixed pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-</div>
-<!-- Custom Cursor End -->
-<!-- App Preloader Start -->
-<div id="preloader">
-    <div class="loader_line"></div>
-    <div
-            class="absolute w-20 h-20 transition-all delay-300 -translate-x-1/2 -translate-y-1/2 rounded-full logo top-1/2 left-1/2 bg-nightBlack border-greyBlack flex-center">
-        <img src="/static/site/img/site-logo.svg" alt="برنامه نویسیمون نشه">
+<!-- App Start -->
+<div class="relative pt-10 برنامه نویسیمون نشه__app max-xl:pt-20">
+    <div class="menu-overlay fixed top-0 left-0 w-full h-full bg-black/60 transition-all duration-200 z-999 opacity-0 invisible [&.is-menu-open]:visible [&.is-menu-open]:opacity-100">
     </div>
-</div>
-<!-- App Preloader End -->
-
-<!-- Sidebar Profile Start -->
-<div class="w-full mx-auto برنامه نویسیمون نشه__sidebar__wrapper xl:fixed xl:top-1/2 xl:right-4 2xl:right-14 xl:-translate-y-1/2 md:max-w-sidebar xl:max-2xl:max-w-xs z-999">
-    <div class="p-3 mb-3 overflow-hidden برنامه نویسیمون نشه__sidebar bg-white dark:bg-nightBlack rounded-2xl">
-        <div class="mx-4 mt-12 text-center user-info lg:mx-6">
-            <a href="index.html"
-               class="w-36 mb-2.5 h-36 block mx-auto border-6 border-platinum dark:border-[#2f2f2f] overflow-hidden rounded-full">
-                <img src="{{ bio_section.avatar.url }}"
-                     class="hidden dark:block w-full h-full rounded-full"
-                     alt="">
-                <!--Image for Dark Version -->
-                <img src="{{ bio_section.avatar.url }}" class="dark:hidden w-full h-full rounded-full"
-                     alt="">
-                <!--Image for Light Version -->
-            </a>
-            <h6 class="mb-1 text-lg font-semibold text-black dark:text-white name">{{ bio_section.fullName }}</h6>
-            <div class="leading-none cd-headline clip is-full-width">
-                <h6 class="text-sm cd-words-wrapper designation text-theme after:!bg-theme">
-                    {% for jobs in bio_section.jobs_title.all %}
-                        <b class="font-normal {% if forloop.first %}is-visible{% endif %}">
-                            {{ jobs }}
-                        </b>
-                    {% endfor %}
-                </h6>
-            </div>
-        </div>
-        <div
-                class="pt-6 mx-4 border-t lg:mx-6 user-meta-info md:mx-7 my-7 border-platinum dark:border-metalBlack">
-            <ul class="space-y-3">
-                <li class="flex text-sm">
-                    <span class="flex-1 font-medium text-black dark:text-white">کشور:</span>
-                    <span>{{ bio_section.country }}</span>
-                </li>
-                <li class="flex text-sm">
-                    <span class="flex-1 font-medium text-black dark:text-white">شهر:</span>
-                    <span>{{ bio_section.city }}</span>
-                </li>
-                <li class="flex text-sm">
-                    <span class="flex-1 font-medium text-black dark:text-white">سن:</span>
-                    <span>{{ bio_section.age }}</span>
-                </li>
-            </ul>
-        </div>
+    <div class="max-lg:px-4">
+        <!-- Sidebar Profile Start -->
+        <div class="w-full mx-auto برنامه نویسیمون نشه__sidebar__wrapper xl:fixed xl:top-1/2 xl:right-4 2xl:right-14 xl:-translate-y-1/2 md:max-w-sidebar xl:max-2xl:max-w-xs z-999">
+            <div class="p-3 mb-3 overflow-hidden برنامه نویسیمون نشه__sidebar bg-white dark:bg-nightBlack rounded-2xl">
+                <div class="mx-4 mt-12 text-center user-info lg:mx-6">
+                    <a href="index.html"
+                       class="w-36 mb-2.5 h-36 block mx-auto border-6 border-platinum dark:border-[#2f2f2f] overflow-hidden rounded-full">
+                        <img src="{{ bio_section.avatar.url }}"
+                             class="hidden dark:block w-full h-full rounded-full"
+                             alt="">
+                        <!--Image for Dark Version -->
+                        <img src="{{ bio_section.avatar.url }}" class="dark:hidden w-full h-full rounded-full"
+                             alt="">
+                        <!--Image for Light Version -->
+                    </a>
+                    <h6 class="mb-1 text-lg font-semibold text-black dark:text-white name">{{ bio_section.fullName }}</h6>
+                    <div class="leading-none cd-headline clip is-full-width">
+                        <h6 class="text-sm cd-words-wrapper designation text-theme after:!bg-theme">
+                            {% for jobs in bio_section.jobs_title.all %}
+                                <b class="font-normal {% if forloop.first %}is-visible{% endif %}">
+                                    {{ jobs }}
+                                </b>
+                            {% endfor %}
+                        </h6>
+                    </div>
+                </div>
+                <div
+                        class="pt-6 mx-4 border-t lg:mx-6 user-meta-info md:mx-7 my-7 border-platinum dark:border-metalBlack">
+                    <ul class="space-y-3">
+                        <li class="flex text-sm">
+                            <span class="flex-1 font-medium text-black dark:text-white">کشور:</span>
+                            <span>{{ bio_section.country }}</span>
+                        </li>
+                        <li class="flex text-sm">
+                            <span class="flex-1 font-medium text-black dark:text-white">شهر:</span>
+                            <span>{{ bio_section.city }}</span>
+                        </li>
+                        <li class="flex text-sm">
+                            <span class="flex-1 font-medium text-black dark:text-white">سن:</span>
+                            <span>{{ bio_section.age }}</span>
+                        </li>
+                    </ul>
+                </div>
 
 
-        <div class="px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack">
-            <div class="text-sm font-medium text-black dark:text-white">مهارت ها</div>
-            <div class="flex items-center justify-between my-4 space-x-4 skills_circle">
-                {% for skill in skills %}
-                    {% if forloop.counter <= 4 %}
-                        <div class="space-y-2 text-center progressCircle">
-                            <div class="relative w-12 h-12 circle" data-percent="{{ skill.percentage }}">
-                                <div class="absolute inset-0 text-[13px] font-medium label flex-center">{{ skill.percentage }}%
+                <div class="px-4 py-5 lg:py-6 lg:px-6 rounded-2xl md:px-8 bg-flashWhite dark:bg-metalBlack">
+                    <div class="text-sm font-medium text-black dark:text-white">مهارت ها</div>
+                    <div class="flex items-center justify-between my-4 space-x-4 skills_circle">
+                        {% for skill in skills %}
+                            {% if forloop.counter <= 4 %}
+                                <div class="space-y-2 text-center progressCircle">
+                                    <div class="relative w-12 h-12 circle" data-percent="{{ skill.percentage }}">
+                                        <div class="absolute inset-0 text-[13px] font-medium label flex-center">{{ skill.percentage }}%
+                                        </div>
+                                    </div>
+                                    <p class="text-[13px] font-normal dark:font-light text-black dark:text-white/90">
+                                        {{ skill.name }}
+                                    </p>
                                 </div>
-                            </div>
-                            <p class="text-[13px] font-normal dark:font-light text-black dark:text-white/90">
-                                {{ skill.name }}
-                            </p>
-                        </div>
-                    {% endif %}
-                {% endfor %}
-            </div>
-            <div class="mt-6">
-                <a href="mycv.html" download target="_blank"
-                   class="text-center text-sm border border-theme bg-theme flex items-center justify-center gap-2 text-white rounded-4xl py-3.5 transition duration-300 text-[15px] font-semibold hover:bg-themeHover hover:border-themeHover">
-                    دانلود رزومه
-                    <span class="animate-bounce">
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                    <div class="mt-6">
+                        <a href="mycv.html" download target="_blank"
+                           class="text-center text-sm border border-theme bg-theme flex items-center justify-center gap-2 text-white rounded-4xl py-3.5 transition duration-300 text-[15px] font-semibold hover:bg-themeHover hover:border-themeHover">
+                            دانلود رزومه
+                            <span class="animate-bounce">
                                     <svg width="18" height="18" viewBox="0 0 15 16" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
                                         <path
@@ -122,200 +115,377 @@
                                                 fill="white"/>
                                     </svg>
                                 </span>
+                        </a>
+                    </div>
+                </div>
+
+                <svg class="absolute w-0 h-0">
+                    <clipPath id="my-clip-path" clipPathUnits="objectBoundingBox" stroke="white" stroke-width="2">
+                        <path
+                                d="M0.999,0.031 C0.999,0.014,0.974,0.001,0.945,0.001 H0.508 C0.494,0.001,0.48,0.004,0.47,0.009 L0.39,0.052 C0.38,0.057,0.366,0.06,0.351,0.06 H0.053 C0.023,0.06,0,0.074,0,0.091 V0.971 C0,0.987,0.023,1,0.053,1 H0.945 C0.974,1,0.999,0.987,0.999,0.971 V0.031">
+                        </path>
+                    </clipPath>
+                </svg>
+
+            </div>
+
+        </div>
+        <!-- Sidebar Profile End -->
+            <!-- Nav/Navigation Start -->
+        <div
+                class="برنامه نویسیمون نشه__nav__wrapper bg-snowWhite dark:bg-power__black max-xl:hidden  fixed top-1/2 -translate-y-1/2 left-4 2xl:left-14 z-999 flex items-center flex-col gap-4 border border-platinum dark:border-metalBlack rounded-4xl px-2.5 py-4">
+
+            <!-- Site Logo Start -->
+            <div
+                    class="flex border rotate-180 rounded-full logo w-15 h-15 border-platinum dark:border-metalBlack flex-center">
+                <a href="index.html">
+                    <img src="/static/site/img/site-logo.svg" alt="برنامه نویسیمون نشه">
                 </a>
             </div>
-        </div>
-
-        <svg class="absolute w-0 h-0">
-            <clipPath id="my-clip-path" clipPathUnits="objectBoundingBox" stroke="white" stroke-width="2">
-                <path
-                        d="M0.999,0.031 C0.999,0.014,0.974,0.001,0.945,0.001 H0.508 C0.494,0.001,0.48,0.004,0.47,0.009 L0.39,0.052 C0.38,0.057,0.366,0.06,0.351,0.06 H0.053 C0.023,0.06,0,0.074,0,0.091 V0.971 C0,0.987,0.023,1,0.053,1 H0.945 C0.974,1,0.999,0.987,0.999,0.971 V0.031">
-                </path>
-            </clipPath>
-        </svg>
-
-    </div>
-
-</div>
-<!-- Sidebar Profile End -->
-
-<!-- Nav/Navigation Start -->
-<div
-        class="برنامه نویسیمون نشه__nav__wrapper bg-snowWhite dark:bg-power__black max-xl:hidden  fixed top-1/2 -translate-y-1/2 left-4 2xl:left-14 z-999 flex items-center flex-col gap-4 border border-platinum dark:border-metalBlack rounded-4xl px-2.5 py-4">
-
-    <!-- Site Logo Start -->
-    <div
-            class="flex border rotate-180 rounded-full logo w-15 h-15 border-platinum dark:border-metalBlack flex-center">
-        <a href="index.html">
-            <img src="/static/site/img/site-logo.svg" alt="برنامه نویسیمون نشه">
-        </a>
-    </div>
-    <!-- Site Logo Start -->
+            <!-- Site Logo Start -->
 
 
-    <!-- Main Menu/Navigation Start -->
-    <div class="my-4 menu">
-        <ul class="space-y-2 text-center">
-            <li data-scroll-nav="0" class="relative group active">
-                <a href="#home"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="خانه">
+            <!-- Main Menu/Navigation Start -->
+            <div class="my-4 menu">
+                <ul class="space-y-2 text-center">
+                    <li data-scroll-nav="0" class="relative group active">
+                        <a href="#home"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="خانه">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-home"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="1" class="relative group">
-                <a href="#about"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="درباره ">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="1" class="relative group">
+                        <a href="#about"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="درباره ">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-user"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="2" class="relative group">
-                <a href="#service"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="خدمات">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="2" class="relative group">
+                        <a href="#service"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="خدمات">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-briefcase"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="3" class="relative group">
-                <a href="#skill"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="مهارت">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="3" class="relative group">
+                        <a href="#skill"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="مهارت">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-graduation-cap"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="4" class="relative group">
-                <a href="#resume"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="رزومه">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="4" class="relative group">
+                        <a href="#resume"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="رزومه">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-file-alt"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="5" class="relative group">
-                <a href="#portfolio"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="پروژه">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="5" class="relative group">
+                        <a href="#portfolio"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="پروژه">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-tasks-alt"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="6" class="relative group">
-                <a href="#blog"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="وبلاگ">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="6" class="relative group">
+                        <a href="#blog"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="وبلاگ">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-blog"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="7" class="relative group">
-                <a href="#testimonial"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="گواهینامه">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="7" class="relative group">
+                        <a href="#testimonial"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="گواهینامه">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-comment-alt-lines"></i>
                                 </span>
-                </a>
-            </li>
-            <li data-scroll-nav="8" class="relative group">
-                <a href="#contact"
-                   class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
-                   data-title="تماس">
+                        </a>
+                    </li>
+                    <li data-scroll-nav="8" class="relative group">
+                        <a href="#contact"
+                           class="w-9 h-9 rounded-full flex-center group-[&.active]:bg-white dark:group-[&.active]:bg-metalBlack group-hover:bg-white dark:group-hover:bg-metalBlack transition-all duration-300 before:content-[attr(data-title)] before:absolute before:left-10 before:bg-white dark:before:bg-metalBlack before:text-sm text-theme dark:before:text-white before:px-4 before:py-2 before:rounded-md before:font-normal dark:before:font-light before:opacity-0 before:transition-all before:duration-200 group-hover:before:opacity-100 after:content-[''] after:absolute after:w-0 after:h-0 after:left-8 after:border-solid after:border-t-4 after:border-r-0 after:border-b-4 after:border-l-8 after:border-t-transparent after:border-r-transparent after:border-b-transparent after:border-l-white dark:after:border-l-metalBlack after:opacity-0 after:transition-all after:duration-200 group-hover:after:opacity-100"
+                           data-title="تماس">
                                 <span
                                         class="text-black dark:text-white group-hover:text-theme group-[&.active]:text-theme">
                                     <i class="fal fa-envelope"></i>
                                 </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <!-- Main Menu/Navigation End -->
+
+            <!-- Share Button Wrapper Start -->
+            <div class="relative share group">
+                <button
+                        class="w-10 h-10 text-sm border rounded-full border-platinum dark:border-metalBlack flex-center group-hover:bg-white dark:group-hover:bg-metalBlack text-black dark:text-white"
+                        aria-label="Share">
+                    <i class="fal fa-share-alt"></i>
+                </button>
+
+                <!-- Social Share Icon Start  -->
+                <div
+                        class="absolute  bottom-0 flex lg:flex-row-reverse items-center invisible px-5 py-6 space-x-3 transition-all duration-300 -translate-y-1/2 opacity-0 social-icons top-1/2 bg-white dark:bg-nightBlack rounded-4xl left-6 group-hover:opacity-100 group-hover:visible group-hover:left-10 -z-1">
+                    <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with Facebook">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with Linkedin">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with X">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with X">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+                <!-- Social Share Icon End  -->
+            </div>
+            <!-- Share Button Wrapper End -->
+
+        </div>
+        <!-- Nav/Navigation End -->
+
+        <!-- Mobile Menu Bar Start -->
+        <div
+                class="fixed top-0 left-0 right-0 z-50 flex items-center justify-between p-2 px-3 bg-white/10 mobile-menu-bar sm:px-6 backdrop-blur-md xl:hidden">
+            <div class="text-lg font-medium name">
+                <a href="index.html" class="flex items-center gap-2 text-black dark:text-white">
+                    <img src="/static/site/img/site-logo.svg" alt="برنامه نویسیمون نشه">
+                    <span>برنامه نویسیمون نشه</span>
                 </a>
-            </li>
-        </ul>
+            </div>
+            <!-- Mobile Hamburger Menu Start -->
+            <button
+                    class="w-12 h-12 border rounded-full hamburger menu_toggle bg-white dark:bg-nightBlack border-platinum dark:border-greyBlack flex-center"
+                    type="button" aria-label="Open Mobile Menu">
+                <svg viewBox="0 0 20 12" class="w-6" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                          d="M5.33333 11.3333C5.33333 11.1565 5.40357 10.987 5.5286 10.8619C5.65362 10.7369 5.82319 10.6667 6 10.6667H19.3333C19.5101 10.6667 19.6797 10.7369 19.8047 10.8619C19.9298 10.987 20 11.1565 20 11.3333C20 11.5101 19.9298 11.6797 19.8047 11.8047C19.6797 11.9298 19.5101 12 19.3333 12H6C5.82319 12 5.65362 11.9298 5.5286 11.8047C5.40357 11.6797 5.33333 11.5101 5.33333 11.3333ZM2.66667 6C2.66667 5.82319 2.7369 5.65362 2.86193 5.5286C2.98695 5.40357 3.15652 5.33333 3.33333 5.33333H16.6667C16.8435 5.33333 17.013 5.40357 17.1381 5.5286C17.2631 5.65362 17.3333 5.82319 17.3333 6C17.3333 6.17681 17.2631 6.34638 17.1381 6.4714C17.013 6.59643 16.8435 6.66667 16.6667 6.66667H3.33333C3.15652 6.66667 2.98695 6.59643 2.86193 6.4714C2.7369 6.34638 2.66667 6.17681 2.66667 6ZM0 0.666667C0 0.489856 0.0702379 0.320287 0.195262 0.195262C0.320286 0.070238 0.489856 0 0.666667 0H14C14.1768 0 14.3464 0.070238 14.4714 0.195262C14.5964 0.320287 14.6667 0.489856 14.6667 0.666667C14.6667 0.843478 14.5964 1.01305 14.4714 1.13807C14.3464 1.2631 14.1768 1.33333 14 1.33333H0.666667C0.489856 1.33333 0.320286 1.2631 0.195262 1.13807C0.0702379 1.01305 0 0.843478 0 0.666667Z"
+                          class="fill-theme dark:fill-white"/>
+                </svg>
+            </button>
+            <!-- Mobile Hamburger Menu End -->
+        </div>
+        <!-- Mobile Menu Bar End -->
+
+        <!-- Mobile Menu Sidebar Start -->
+        <div
+                class="mobile-menu fixed top-0 -left-full w-full max-w-mobilemenu bg-flashWhite dark:bg-nightBlack z-999 h-full xl:hidden transition-all duration-300 [&.is-menu-open]:left-0 py-12 px-8 overflow-y-scroll">
+            <button
+                    class="absolute flex items-center justify-center w-9 h-9 text-sm text-white rounded-full close-menu top-4 left-4 bg-greyBlack"
+                    aria-label="Close Menu">
+                <i class="fal fa-times"></i>
+            </button>
+            <div class="mb-6 text-lg font-medium text-black dark:text-white menu-title">
+
+                منو
+            </div>
+            <ul class="space-y-5 font-normal main-menu">
+                <li data-scroll-nav="0" class="relative group active">
+                    <a href="#home" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-home"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                صفحه اصلی
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="1" class="relative group">
+                    <a href="#about" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-user"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                درباره من
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="2" class="relative group">
+                    <a href="#" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-briefcase"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                خدمات
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="3" class="relative group">
+                    <a href="#skill" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-graduation-cap"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                مهارت
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="4" class="relative group">
+                    <a href="#resume" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-file-alt"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                رزومه
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="5" class="relative group">
+                    <a href="#portfolio" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-tasks-alt"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                نمونه کارها
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="6" class="relative group">
+                    <a href="#blog" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-blog"></i>
+                            </span>
+                        <span class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                مقالات
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="7" class="relative group">
+                    <a href="#testimonial" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-comment-alt-lines"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                گواهینامه
+                            </span>
+                    </a>
+                </li>
+                <li data-scroll-nav="8" class="relative group">
+                    <a href="#contact" class="flex items-center space-x-2 group">
+                            <span class="w-5 text-black dark:text-white group-[&.active]:text-theme">
+                                <i class="fal fa-envelope"></i>
+                            </span>
+                        <span
+                                class="group-[&.active]:text-theme dark:group-[&.active]:text-white group-hover:text-theme transition-colors">
+                                تماس با ما
+                            </span>
+                    </a>
+                </li>
+            </ul>
+            <br><br>
+            <div class="mb-4 font-medium text-black dark:text-white menu-title text-md">
+                در تماس باشید
+            </div>
+            <!-- Social Share Icon Start  -->
+            <div class="flex items-center space-x-4 social-icons">
+                <a href="#" class="flex transition duration-200 hover:text-white" title="Share with Facebook">
+                    <i class="fab fa-telegram"></i>
+                </a>
+                <a href="#" class="flex transition duration-200 hover:text-white" title="Share with Linkedin">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="flex transition duration-200 hover:text-white" title="Share with X">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="flex transition duration-200 hover:text-white" title="Share with X">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+            <!-- Social Share Icon End  -->
+        </div>
+        <!-- Mobile Menu Sidebar End -->
+
+        <!-- Custom Cursor Start -->
+        <div class="custom_cursor_one fixed top-0 left-0 w-8 h-8 border border-gray-400 rounded-full pointer-events-none">
+        </div>
+        <div class="custom_cursor_two w-1 h-1 rounded-full border border-gray-400 bg-metborder-gray-400 fixed pointer-events-none left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        </div>
+        <!-- Custom Cursor End -->
+        <!-- App Preloader Start -->
+        <div id="preloader">
+            <div class="loader_line"></div>
+            <div
+                    class="absolute w-20 h-20 transition-all delay-300 -translate-x-1/2 -translate-y-1/2 rounded-full logo top-1/2 left-1/2 bg-nightBlack border-greyBlack flex-center">
+                <img src="/static/site/img/site-logo.svg" alt="برنامه نویسیمون نشه">
+            </div>
+        </div>
+        <!-- App Preloader End -->
+    
+        <!-- Main Content Start -->
+        <div class="relative mr-auto برنامه نویسیمون نشه__contentBox max-w-container xl:max-2xl:max-w-65rem">
+        </div>
+        <!-- Main Content End -->
+        <!-- Background Line and Animation -->
+        <div class="bg-lines fixed inset-0 -z-1 md:max-xl:max-w-[45rem] xl:max-w-60rem 2xl:max-w-container mx-auto max-sm:px-8 sm:max-xl:px-12">
+            <div class="line-wrapper max-w-[1130px] w-full h-full ml-auto 2xl:-mr-24 relative flex justify-between">
+
+                <div
+                        class="relative w-px h-full border-r border-dashed line line1 border-slate-300 dark:border-metalBlack before:absolute before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-top_bottom">
+                </div>
+
+                <div
+                        class="relative w-px h-full border-r border-dashed line line2 border-slate-300 dark:border-metalBlack before:absolute before:bottom-0 before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-bottom_top before:animate-delay-3s">
+                </div>
+
+                <div
+                        class="relative w-px h-full border-r border-dashed line line3 border-slate-300 dark:border-metalBlack before:absolute before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-top_bottom before:animate-delay-3s">
+                </div>
+
+                <div
+                        class="relative w-px h-full border-r border-dashed line line4 border-slate-300 dark:border-metalBlack before:absolute before:bottom-0 before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-bottom_top before:animate-delay-2s">
+                </div>
+
+            </div>
+        </div>
+        <!-- Footer Start -->
+        {% block content %}{% endblock %}
+        <footer class="py-6 text-center lg:ml-auto footer-section xl:max-2xl:max-w-50rem">
+            <p class="p-0 xl:p-10" style="display: block; width: 100%; text-align:center">
+                توسعه و تهیه شده توسط {{ bio_section.fullName }}
+                <!-- <a href="#" class="transition-colors">@domain.com</a> -->
+            </p>
+        </footer>
+        <!-- Footer End -->
+
+        {% include 'shared/_footer_references.html' %}
     </div>
-    <!-- Main Menu/Navigation End -->
-
-    <!-- Share Button Wrapper Start -->
-    <div class="relative share group">
-        <button
-                class="w-10 h-10 text-sm border rounded-full border-platinum dark:border-metalBlack flex-center group-hover:bg-white dark:group-hover:bg-metalBlack text-black dark:text-white"
-                aria-label="Share">
-            <i class="fal fa-share-alt"></i>
-        </button>
-
-        <!-- Social Share Icon Start  -->
-        <div
-                class="absolute  bottom-0 flex lg:flex-row-reverse items-center invisible px-5 py-6 space-x-3 transition-all duration-300 -translate-y-1/2 opacity-0 social-icons top-1/2 bg-white dark:bg-nightBlack rounded-4xl left-6 group-hover:opacity-100 group-hover:visible group-hover:left-10 -z-1">
-            <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with Facebook">
-                <i class="fab fa-facebook"></i>
-            </a>
-            <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with Linkedin">
-                <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with X">
-                <i class="fab fa-twitter"></i>
-            </a>
-            <a href="#" class="flex transition duration-200 hover:text-theme" title="Share with X">
-                <i class="fab fa-instagram"></i>
-            </a>
-        </div>
-        <!-- Social Share Icon End  -->
-    </div>
-    <!-- Share Button Wrapper End -->
-
 </div>
-<!-- Nav/Navigation End -->
-<!-- Main Content Start -->
-<div class="relative mr-auto برنامه نویسیمون نشه__contentBox max-w-container xl:max-2xl:max-w-65rem">
-</div>
-<!-- Main Content End -->
-<!-- Background Line and Animation -->
-<div class="bg-lines fixed inset-0 -z-1 md:max-xl:max-w-[45rem] xl:max-w-60rem 2xl:max-w-container mx-auto max-sm:px-8 sm:max-xl:px-12">
-    <div class="line-wrapper max-w-[1130px] w-full h-full ml-auto 2xl:-mr-24 relative flex justify-between">
-
-        <div
-                class="relative w-px h-full border-r border-dashed line line1 border-slate-300 dark:border-metalBlack before:absolute before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-top_bottom">
-        </div>
-
-        <div
-                class="relative w-px h-full border-r border-dashed line line2 border-slate-300 dark:border-metalBlack before:absolute before:bottom-0 before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-bottom_top before:animate-delay-3s">
-        </div>
-
-        <div
-                class="relative w-px h-full border-r border-dashed line line3 border-slate-300 dark:border-metalBlack before:absolute before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-top_bottom before:animate-delay-3s">
-        </div>
-
-        <div
-                class="relative w-px h-full border-r border-dashed line line4 border-slate-300 dark:border-metalBlack before:absolute before:bottom-0 before:w-2 before:h-2 before:bg-theme before:rotate-45 before:-left-1 before:animate-bottom_top before:animate-delay-2s">
-        </div>
-
-    </div>
-</div>
-<!-- Footer Start -->
-<footer class="py-6 footer-section max-w-[100%] xl:max-2xl:max-w-100%">
-    <p class="mx-auto" style="display: block; width: 100%; text-align:center">
-        توسعه و تهیه شده توسط {{ bio_section.fullName }}
-        <!-- <a href="#" class="transition-colors">@domain.com</a> -->
-    </p>
-</footer>
-<!-- Footer End -->
-
-{% include 'shared/_footer_references.html' %}
 </body>
 
 </html>

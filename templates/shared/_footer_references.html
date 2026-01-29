@@ -1,11 +1,66 @@
 <!-- Js Library Start -->
-    <script src="/static/site/js/jquery-3.6.0.min.js"></script>
-    <script src="/static/site/js/waypoints.min.js"></script>
-    <script src="/static/site/js/tw-elements.umd.min.js"></script>
-    <script src="/static/site/js/cd-headline.js"></script>
-    <script src="/static/site/js/jquery.counterup.min.js"></script>
-    <script src="/static/site/js/swiper-bundle.min.js"></script>
-    <script src="/static/site/js/scrollIt.min.js"></script>
-    <script src="/static/site/js/circle-progress.min.js"></script>
-    <script src="/static/site/js/script.js"></script>
-    <!-- Js Library End -->
+<script src="/static/site/js/jquery-3.6.0.min.js"></script>
+<script src="/static/site/js/waypoints.min.js"></script>
+<script src="/static/site/js/tw-elements.umd.min.js"></script>
+<script src="/static/site/js/cd-headline.js"></script>
+<script src="/static/site/js/jquery.counterup.min.js"></script>
+<script src="/static/site/js/swiper-bundle.min.js"></script>
+<script src="/static/site/js/scrollIt.min.js"></script>
+<script src="/static/site/js/circle-progress.min.js"></script>
+<script src="/static/site/js/script.js"></script>
+<script>
+    const modal = document.getElementById("success-modal");
+    const modalBox = document.getElementById("modal-box");
+    const modalMessage = document.getElementById("modal-message");
+
+    function showModal(message, redirectUrl = null) {
+
+        modalMessage.innerText = message;
+
+        modal.classList.remove("hidden");
+
+        setTimeout(() => {
+            modal.classList.add("modal-show");
+        }, 50);
+
+        if (redirectUrl) {
+            setTimeout(() => {
+                window.location.href = redirectUrl;
+            }, 3000);
+        }
+    }
+
+    function closeModal() {
+        modal.classList.remove("modal-show");
+
+        setTimeout(() => {
+            modal.classList.add("hidden");
+        }, 300);
+    }
+
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        let formData = new FormData(this);
+
+        fetch("{% url 'base:home' %}", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-Requested-With": "XMLHttpRequest"
+            }
+        })
+            .then(res => res.json())
+            .then(data => {
+
+                if (data.success) {
+                    showModal(data.message, data.redirect);
+                }
+
+            });
+
+    });
+</script>
+
+<!-- Js Library End -->
