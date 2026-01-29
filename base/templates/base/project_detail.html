@@ -1,0 +1,79 @@
+{% extends 'shared/layout.html' %}
+
+{% block title %}
+    project-details
+{% endblock %}
+
+{% block content %}
+    <div class="relative mr-auto برنامه نویسیمون نشه__contentBox max-w-container xl:max-2xl:max-w-65rem">
+
+        <!-- Project Details Section Start -->
+        <div class="py-3.5 max-w-content xl:max-2xl:max-w-50rem max-xl:mx-auto xl:ml-auto">
+
+            <div class="px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
+                <div class="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
+                    <i class="fal fa-tasks-alt text-theme"></i>
+                    جزئیات پروژه
+                </div>
+
+                <h2 class="text-2xl font-semibold leading-normal text-black dark:text-white mt-7 lg:mt-10 article-title lg:text-3xl lg:leading-normal">
+                    {{ project.title }}
+                </h2>
+                <div class="mb-4 overflow-hidden mt-7 xl:my-8 thumb rounded-xl xl:rounded-2xl">
+                    <img src="{{ project.main_image.url }}" class="w-full" alt="تصویر پروژه{{ project.title }}">
+                </div>
+                <div class="post-meta sm:flex items-center justify-between my-8 mb-10 max-sm:space-y-3.5">
+                    <div>
+                        <h6 class="text-black dark:text-white">مشتری</h6>
+                        <p class="text-regular">{{ project.client_name }}</p>
+                    </div>
+                    <div>
+                        <h6 class="text-black dark:text-white">خدمات:</h6>
+                        <p class="text-regular">{{ project.service }}</p>
+                    </div>
+                    <div>
+                        <h6 class="text-black dark:text-white">مدت زمان</h6>
+                        <p class="text-regular">{{ project.duration }}</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="mb-3 text-lg font-medium text-black dark:text-white xl:text-2xl">توضیحات پروژه
+                    </h3>
+                    <p class="text-regular !leading-[2]">
+                        {{ project.description }}
+                    </p>
+                </div>
+
+                {% if project.gallery.all %}
+                    <div class="grid gap-5 my-8 sm:grid-cols-2 md:gap-8">
+                        {% for img in project.gallery.all %}
+                            <div class="overflow-hidden rounded-xl xl:rounded-2xl">
+                                <img src="{{ img.image.url }}" class="w-full" alt="Blog Inner Colum Image">
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if project.technologies.all %}
+                    <h3 class="mt-12 mb-10 text-2xl font-medium text-black dark:text-white">تکنولوژی ها</h3>
+                    <div class="progressbar-wrap space-y-7">
+                        {% for tech in project.technologies.all %}
+                            <div class="flex flex-wrap items-center gap-5 progressbar">
+                                <div class="w-8 icon">
+                                    <img src="{{ tech.skill_icon.url }}" alt="{{ tech.name }}">
+                                </div>
+                                    <h5 class="mb-2 text-black dark:text-white progress-title-holder text-regular">
+                                        <span class="progress-title">{{ tech.name }}</span>
+                                    </h5>
+                                    <div class="progress-outer bg-platinum dark:bg-greyBlack h-1.5 rounded-2xl">
+                                        <div class="progress-content bg-theme h-1.5 w-0 rounded-2xl"></div>
+                                    </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+{% endblock %}
